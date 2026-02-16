@@ -1,3 +1,6 @@
+console.log("--- DEBUGGING ENV VARS ---");
+console.log("DATABASE_URL exists:", !!process.env.DATABASE_URL);
+console.log("--------------------------");
 const express = require('express');
 const cors = require('cors');
 const { Sequelize, DataTypes } = require('sequelize');
@@ -36,4 +39,5 @@ app.post('/api/students', async (req, res) => {
 const PORT = process.env.PORT || 10000;
 sequelize.sync().then(() => {
   app.listen(PORT, () => console.log(`Server live on ${PORT}`));
+
 });
